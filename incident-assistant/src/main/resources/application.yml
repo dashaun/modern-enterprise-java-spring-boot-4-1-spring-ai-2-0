@@ -28,3 +28,7 @@ spring.grpc.server.reflection.enabled: true
 demo:
   scenarios.enabled: true
   signal-service.url: http://localhost:8081
+  model-primer:
+    metrics-url: http://localhost:8081/actuator/metrics/jvm.memory.used
+    interval: 3m
+    initial-delay: 15s

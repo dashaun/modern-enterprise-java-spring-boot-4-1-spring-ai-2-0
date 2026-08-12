@@ -125,3 +125,24 @@ http --ignore-stdin POST :8080/api/incidents \
 
 Notes:
 Attempt one is deterministically unsafe. Java rejects it and the same bounded workflow accepts the scripted safe second attempt. The unit test—not this scripted stage profile—proves violations are passed as feedback. Then repeat the HTTP command with `X-Demo-Scenario:model-unavailable` and point to `fallback:true` to close the safety story. (1:45)
+
+---
+
+## End on Token Usage
+
+```java
+@Scheduled(fixedRateString = "${demo.model-primer.interval:3m}")
+@Observed(name = "model.primer")
+public void primeModel() {
+  model.prime(metrics.snapshot());
+}
+```
+
+Grafana Explore → Prometheus
+
+```promql
+sum by (gen_ai_token_type) (gen_ai_client_token_usage_total)
+```
+
+Notes:
+This has been running quietly since startup: after a fifteen-second initial delay, it reads signal-service's `/actuator/metrics/jvm.memory.used` endpoint and sends one bounded prompt every three minutes. Open Grafana Explore, choose Prometheus, and run the query. Point to input, output, and total token usage. If you want the demo-owned counter instead, use `sum by (type) (demo_model_primer_tokens_total)`. The scheduled `model.primer` observation also gives you a trace to inspect. This closes the talk with evidence that AI operations are ordinary observable Spring operations. (1:30)

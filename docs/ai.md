@@ -110,4 +110,4 @@ Spring AI observations + `@Observed` + OTLP
 <p class="big">Which model?<br>Which tools?<br>How long?<br>What failed?</p>
 
 Notes:
-Do not log sensitive prompts by default. Trace structure and metrics first; add content only with an explicit privacy policy. (1:30)
+Do not log sensitive prompts by default. Trace structure and metrics first; add content only with an explicit privacy policy. Preview the scheduled primer: it turns model usage into a normal observed operation and gives us token data to revisit at the end. (1:30)

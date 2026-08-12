@@ -12,6 +12,8 @@ A 50-minute RevealJS presentation and runnable Java 25 incident-response system.
 | Ollama | 11435 | Pre-baked `llama3.2:3b` model |
 | Grafana LGTM | 3000 | Traces, metrics, and logs |
 
+The incident assistant also runs a scheduled model primer. Fifteen seconds after startup, and then every three minutes, it reads `signal-service`'s `/actuator/metrics/jvm.memory.used` endpoint and sends the snapshot to Ollama. This keeps the local model warm and produces repeatable Spring AI observations and token-usage metrics for the final Grafana demonstration.
+
 ## Prerequisites
 
 - Java 25
@@ -24,7 +26,7 @@ A 50-minute RevealJS presentation and runnable Java 25 incident-response system.
 ./mvnw test
 ```
 
-The suite covers policy feedback, bounded retry, deterministic fallback, MCP safety metadata, persistence, SSRF filtering, and observation-context propagation across Boot's auto-configured `@Async` executor.
+The suite covers policy feedback, bounded retry, deterministic fallback, MCP safety metadata, persistence, SSRF filtering, observation-context propagation across Boot's auto-configured `@Async` executor, and scheduled model-priming token accounting.
 
 ## Run the system
 
@@ -47,7 +49,7 @@ docker compose up -d
   -Dspring-boot.run.arguments=--spring.docker.compose.enabled=false
 ```
 
-Warm the local model before presenting:
+Optionally warm the local model immediately; the scheduled primer also warms it automatically:
 
 ```bash
 ./scripts/prewarm.sh
@@ -89,6 +91,20 @@ grpcurl -plaintext \
 ```
 
 The MCP endpoint is <http://localhost:8082/mcp>. Grafana is <http://localhost:3000>.
+
+At the end of the presentation, open Grafana Explore, select Prometheus, and run:
+
+```promql
+sum by (gen_ai_token_type) (gen_ai_client_token_usage_total)
+```
+
+The demo-owned counter provides the same input, output, and total breakdown:
+
+```promql
+sum by (type) (demo_model_primer_tokens_total)
+```
+
+The interval and initial delay are configurable with `demo.model-primer.interval` and `demo.model-primer.initial-delay`.
 
 ## Run the presentation
 

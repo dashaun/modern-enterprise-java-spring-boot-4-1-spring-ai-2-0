@@ -102,11 +102,11 @@ Open <http://localhost:8000>. Use Right/Left to jump across topics and Down/Up t
 
 | Section | Target |
 |---|---:|
-| Introduction | 4 min |
+| Introduction | 5 min |
 | Spring Boot 4.1 | 11 min |
 | Spring AI 2.0 | 12 min |
 | Live demo | 13 min |
-| Takeaways and Q&A | 10 min |
+| Takeaways and Q&A | 9 min |
 
 ## Primary sources
 

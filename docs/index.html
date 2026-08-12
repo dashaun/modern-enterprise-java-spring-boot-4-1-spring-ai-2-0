@@ -7,4 +7,13 @@
 <section data-markdown="ai.md" data-separator="^\f" data-separator-vertical="^---$" data-separator-notes="^Notes:"></section>
 <section data-markdown="demo.md" data-separator="^\f" data-separator-vertical="^---$" data-separator-notes="^Notes:"></section>
 <section data-markdown="outro.md" data-separator="^\f" data-separator-vertical="^---$" data-separator-notes="^Notes:"></section>
-</div></div><script src="./reveal.js/dist/reveal.js"></script><script src="./reveal.js/dist/plugin/markdown.js"></script><script src="./reveal.js/dist/plugin/highlight.js"></script><script src="./reveal.js/dist/plugin/notes.js"></script><script>Reveal.initialize({hash:true,slideNumber:'c/t',progress:true,transition:'slide',plugins:[RevealMarkdown,RevealHighlight,RevealNotes]});</script></body></html>
+</div></div><script src="./reveal.js/dist/reveal.js"></script><script src="./reveal.js/dist/plugin/markdown.js"></script><script src="./reveal.js/dist/plugin/highlight.js"></script><script src="./reveal.js/dist/plugin/notes.js"></script><script>
+const advocacyStartDate = new Date("12/20/2021");
+const advocacyDays = Math.ceil((Date.now() - advocacyStartDate.getTime()) / (1000 * 3600 * 24));
+
+Reveal.initialize({hash:true,slideNumber:'c/t',progress:true,transition:'slide',plugins:[RevealMarkdown,RevealHighlight,RevealNotes]});
+Reveal.on('ready', () => {
+  const daysElement = document.getElementById('the-number-of-days');
+  if (daysElement) daysElement.textContent = advocacyDays.toLocaleString('en-US');
+});
+</script></body></html>

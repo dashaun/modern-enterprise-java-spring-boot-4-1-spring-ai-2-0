@@ -1,0 +1,6 @@
+syntax = "proto3";
+option java_package = "dev.dashaun.incident.grpc";
+option java_multiple_files = true;
+service IncidentService { rpc Analyze (IncidentRequest) returns (IncidentReply); }
+message IncidentRequest { string service = 1; string symptom = 2; string scenario = 3; }
+message IncidentReply { string incident_id = 1; string status = 2; string recommendation = 3; }

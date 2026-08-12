@@ -1,0 +1,14 @@
+services:
+  ollama:
+    image: ghcr.io/dashaun/testcontainer-ollama-llama3.2_3b:latest
+    ports: ["11435:11434"]
+    environment:
+      OLLAMA_KEEP_ALIVE: 4h
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  grafana-lgtm:
+    image: grafana/otel-lgtm:latest
+    ports: ["3000:3000", "4317:4317", "4318:4318"]

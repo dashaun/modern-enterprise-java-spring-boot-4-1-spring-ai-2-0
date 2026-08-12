@@ -1,0 +1,30 @@
+spring:
+  application.name: incident-assistant
+  docker.compose.lifecycle-management: start-only
+  datasource.url: jdbc:h2:mem:incidents
+  jpa:
+    hibernate.ddl-auto: create-drop
+    open-in-view: false
+  data.jpa.repositories.bootstrap-mode: deferred
+  task.execution.propagate-context: true
+  ai:
+    ollama:
+      base-url: http://localhost:11435
+      chat.options:
+        model: llama3.2:3b
+        temperature: 0
+    mcp.client:
+      name: incident-assistant
+      type: SYNC
+      request-timeout: 30s
+      streamable-http.connections.runbook:
+        url: http://localhost:8082
+        endpoint: /mcp
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+  opentelemetry.tracing.export.otlp.endpoint: http://localhost:4318/v1/traces
+  tracing.sampling.probability: 1.0
+spring.grpc.server.reflection.enabled: true
+demo:
+  scenarios.enabled: true
+  signal-service.url: http://localhost:8081

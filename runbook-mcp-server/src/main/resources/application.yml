@@ -1,0 +1,12 @@
+server.port: 8082
+spring:
+  application.name: runbook-mcp-server
+  ai.mcp.server:
+    name: incident-runbook
+    version: 1.0.0
+    protocol: STATELESS
+    type: SYNC
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+  opentelemetry.tracing.export.otlp.endpoint: http://localhost:4318/v1/traces
+  tracing.sampling.probability: 1.0

@@ -1,0 +1,6 @@
+server.port: 8081
+spring.application.name: signal-service
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+  opentelemetry.tracing.export.otlp.endpoint: http://localhost:4318/v1/traces
+  tracing.sampling.probability: 1.0

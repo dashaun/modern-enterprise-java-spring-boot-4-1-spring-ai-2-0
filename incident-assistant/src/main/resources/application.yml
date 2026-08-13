@@ -10,7 +10,7 @@ spring:
   ai:
     ollama:
       base-url: http://localhost:11435
-      chat.options:
+      chat:
         model: llama3.2:3b
         temperature: 0
     mcp.client:
